@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Our Fruits Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <style>
+      body {
+        min-height: 100vh;
+        background: #fff;
+      }
+
+      .welcome {
+        min-height: calc(100vh - 4.5rem);
+        display: flex;
+        align-items: center;
+        padding: 3rem 1.5rem;
+      }
+
+      .welcome-columns {
+        width: 100%;
+        transform: translateY(-2rem);
+      }
+
+      .welcome-copy {
+        max-width: 38rem;
+        transform: translateY(1.25rem);
+      }
+
+      .welcome-title {
+        margin-bottom: 1rem !important;
+        color: #111 !important;
+        font-size: clamp(2.2rem, 4vw, 3.2rem) !important;
+        line-height: 1.12;
+      }
+
+      .welcome-description {
+        max-width: 35rem;
+        margin-bottom: 1.6rem;
+        color: #555;
+        font-size: 0.9rem;
+        line-height: 1.7;
+      }
+
+      .welcome .container {
+        width: 100%;
+        max-width: 1400px;
+      }
+
+      .welcome-actions {
+        gap: 0.75rem;
+      }
+
+      .welcome-actions .button {
+        width: 9.5rem;
+        height: 2.8rem;
+        border: 0;
+        border-radius: 999px;
+        color: #fff;
+        font-size: 0.82rem;
+        text-transform: uppercase;
+      }
+
+      .shop-button {
+        background: #ed1c24;
+      }
+
+      .shop-button:hover {
+        background: #cf151c;
+        color: #fff;
+      }
+
+      .contact-button {
+        background: #111;
+      }
+
+      .contact-button:hover {
+        background: #333;
+        color: #fff;
+      }
+
+      .fruit-image {
+        display: block;
+        width: 125%;
+        max-width: none;
+        height: auto;
+        margin: 0 0 0 -10%;
+      }
+
+      @media (max-width: 768px) {
+        .welcome {
+          min-height: auto;
+          padding: 3rem 1.25rem 2rem;
+        }
+
+        .welcome-copy {
+          margin: 0 auto;
+          text-align: center;
+          transform: none;
+        }
+
+        .welcome-description {
+          margin-right: auto;
+          margin-left: auto;
+        }
+
+        .welcome-actions {
+          justify-content: center;
+        }
+
+        .fruit-image {
+          width: 100%;
+          max-width: 32rem;
+          margin: 2rem auto 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar pl-5 pr-6 py-3" role="navigation" aria-label="Main navigation">
+      <div class="navbar-brand">
+        <a class="navbar-item is-size-5 has-text-weight-bold has-text-black" href="#home" aria-label="Bulma home">
+          <svg class="mr-2" width="22" height="32" viewBox="0 0 42 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#00D1B2" fill-rule="evenodd" clip-rule="evenodd" d="M0 44 3.818 16 19.091 0l19.09 20L26.728 32 42 48 19.091 64 0 44Z"/>
+          </svg>
+          <span>BULMA</span>
+        </a>
+        <a class="navbar-burger" role="button" aria-label="Open navigation menu" aria-expanded="false" data-target="main-navigation">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </a>
+      </div>
+      <div id="main-navigation" class="navbar-menu">
+        <div class="navbar-end">
+          <a class="navbar-item" href="#home">Home</a>
+          <a class="navbar-item" href="#fruits">Fruits</a>
+          <a class="navbar-item" href="#services">Services</a>
+          <a class="navbar-item" href="contactUs.html">Contact us</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="home" class="welcome">
+      <div class="container">
+        <div class="columns is-vcentered is-variable is-8 welcome-columns">
+          <section class="column is-7">
+            <div class="welcome-copy">
+              <h1 class="title welcome-title">Welcome to Our Fruits<br>Shops</h1>
+              <p class="welcome-description">
+                Discover fresh, delicious fruits carefully selected for you.<br>
+                From everyday favorites to seasonal treats, find something<br>
+                healthy and tasty to enjoy.
+              </p>
+              <div class="buttons welcome-actions">
+                <a class="button shop-button" href="#fruits">SHOP NOW</a>
+                <a class="button contact-button" href="contactUs.html">CONTACT US</a>
+              </div>
+            </div>
+          </section>
+          <div class="column is-5" id="fruits">
+            <img class="fruit-image" src="img/slide-img.png" alt="A plate filled with fresh sliced fruit and berries">
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const navbarBurger = document.querySelector(".navbar-burger");
+      const navbarMenu = document.getElementById("main-navigation");
+
+      navbarBurger.addEventListener("click", () => {
+        const isExpanded = navbarBurger.getAttribute("aria-expanded") === "true";
+        navbarBurger.classList.toggle("is-active");
+        navbarMenu.classList.toggle("is-active");
+        navbarBurger.setAttribute("aria-expanded", String(!isExpanded));
+      });
+    </script>
+  </body>
+</html>

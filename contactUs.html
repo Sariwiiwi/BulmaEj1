@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact Us | Our Fruits Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  </head>
+  <body>
+    <nav class="navbar pl-5 pr-6 py-3" role="navigation" aria-label="Main navigation">
+      <div class="navbar-brand">
+        <a class="navbar-item is-size-5 has-text-weight-bold has-text-black" href="Index.html#home" aria-label="Bulma home">
+          <svg class="mr-2" width="22" height="32" viewBox="0 0 42 64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#00D1B2" fill-rule="evenodd" clip-rule="evenodd" d="M0 44 3.818 16 19.091 0l19.09 20L26.728 32 42 48 19.091 64 0 44Z"/>
+          </svg>
+          <span>BULMA</span>
+        </a>
+        <a class="navbar-burger" role="button" aria-label="Open navigation menu" aria-expanded="false" data-target="main-navigation">
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </a>
+      </div>
+      <div id="main-navigation" class="navbar-menu">
+        <div class="navbar-end">
+          <a class="navbar-item" href="Index.html#home">Home</a>
+          <a class="navbar-item" href="Index.html#fruits">Fruits</a>
+          <a class="navbar-item" href="Index.html#services">Services</a>
+          <a class="navbar-item" href="#contact">Contact us</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="section py-4 px-0" id="contact">
+          <div class="columns is-gapless is-vcentered">
+            <div class="column">
+              <div class="pl-6 pr-0 pt-6">
+                <h1 class="title is-3 has-text-black mb-5">Contact us</h1>
+                <form>
+                  <div class="field mb-5">
+                    <div class="control">
+                      <input class="input is-small is-static is-fullwidth" type="text" name="name" placeholder="nombre" aria-label="Nombre" autocomplete="name">
+                    </div>
+                    <hr class="has-background-grey my-0">
+                  </div>
+                  <div class="field mb-5">
+                    <div class="control">
+                      <input class="input is-small is-static is-fullwidth" type="tel" name="phone" placeholder="Phone Number" aria-label="Phone Number" autocomplete="tel">
+                    </div>
+                    <hr class="has-background-grey my-0">
+                  </div>
+                  <div class="field mb-5">
+                    <div class="control">
+                      <input class="input is-small is-static is-fullwidth" type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email">
+                    </div>
+                    <hr class="has-background-grey my-0">
+                  </div>
+                  <div class="field">
+                    <div class="control">
+                      <textarea class="textarea" name="message" rows="4" placeholder="Message" aria-label="Message"></textarea>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <div class="column is-paddingless is-flex is-justify-content-flex-end">
+              <img class="is-block" src="img/orange-dish.png" alt="Fresh orange slices arranged on a plate">
+            </div>
+          </div>
+      </section>
+    </main>
+
+    <script>
+      const navbarBurgers = document.querySelectorAll(".navbar-burger");
+      navbarBurgers.forEach((burger) => {
+        burger.addEventListener("click", () => {
+          const menu = document.getElementById("main-navigation");
+          const expanded = burger.getAttribute("aria-expanded") === "true";
+          burger.classList.toggle("is-active");
+          menu.classList.toggle("is-active");
+          burger.setAttribute("aria-expanded", String(!expanded));
+        });
+      });
+    </script>
+  </body>
+</html>
